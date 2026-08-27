@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PCBuildingSimulation - Simulasi & Paket Rakit PC Terbaik</title>
+   
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col">
+
+    <!-- HEADER / NAVBAR -->
+    <header class="bg-slate-900 text-white shadow-lg sticky top-0 z-50 border-b border-slate-800">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+           
+            <!-- LOGO BRAND (BAGIAN DIPERBARUI) -->
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('home')">
+                <div class="w-20 h-20 rounded-xl overflow-hidden shadow-md flex items-center justify-center border border-slate-700 bg-slate-800">
+                    <!-- Menampilkan Gambar Logo Baru -->
+                    <img src="logo.jpg" alt="Logo PC Building Sim" class="w-full h-full object-cover">
+                </div>
+                <div>
+                    <span class="text-lg font-extrabold tracking-wide text-blue-400">pc<span class="text-white">building</span>sim</span>
+                    <span class="block text-[10px] text-gray-400 tracking-wider uppercase">Simulator Rakit PC v4.0</span>
+                </div>
+            </div>
+
+            <!-- NAVIGATION MENU (DESKTOP) -->
+            <nav class="hidden md:flex space-x-6 text-sm font-medium">
+                <button onclick="switchTab('home')" class="nav-btn text-blue-400 hover:text-blue-300 transition" data-target="home">Beranda</button>
+                <button onclick="switchTab('simulation')" class="nav-btn hover:text-blue-300 transition" data-target="simulation">Simulasi Rakit PC</button>
+                <button onclick="switchTab('packages')" class="nav-btn hover:text-blue-300 transition" data-target="packages">Paket Rakitan</button>
+                <button onclick="switchTab('guide')" class="nav-btn hover:text-blue-300 transition" data-target="guide">Panduan</button>
+                <button onclick="switchTab('about')" class="nav-btn hover:text-blue-300 transition" data-target="about">Tentang Kami</button>
+            </nav>
+
+            <!-- MOBILE MENU BUTTON -->
+            <button onclick="toggleMobileMenu()" class="md:hidden text-gray-300 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </div>
+ 
+        <!-- MOBILE NAVIGATION MENU -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-800 px-4 pt-2 pb-4 space-y-2 border-t border-slate-700">
+            <button onclick="switchTab('home'); toggleMobileMenu();" class="block w-full text-left py-1.5 text-blue-400">Beranda</button>
+            <button onclick="switchTab('simulation'); toggleMobileMenu();" class="block w-full text-left py-1.5">Simulasi Rakit PC</button>
+            <button onclick="switchTab('packages'); toggleMobileMenu();" class="block w-full text-left py-1.5">Paket Rakitan</button>
+            <button onclick="switchTab('guide'); toggleMobileMenu();" class="block w-full text-left py-1.5">Panduan</button>
+            <button onclick="switchTab('about'); toggleMobileMenu();" class="block w-full text-left py-1.5">Tentang Kami</button>
+        </div>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="container mx-auto px-4 py-8 flex-grow">
+
+        <!-- TAB BERANDA -->
+        <section id="home" class="tab-content active space-y-12">
+            
+            <div class="relative bg-gradient-to-r from-slate-900 via-blue-900 to-indigo-900 text-white rounded-3xl p-8 md:p-14 shadow-2xl overflow-hidden flex flex-col md:flex-row items-center justify-between">
+                <div class="absolute -right-10 -bottom-10 opacity-10 pointer-events-none">
+                    <svg class="w-96 h-96" fill="currentColor" viewBox="0 0 24 24"><path d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                </div>
+                <div class="space-y-6 max-w-xl z-10">
+                    <span class="bg-blue-500 bg-opacity-30 border border-blue-400 text-blue-200 text-xs font-semibold px-3 py-1.5 rounded-full uppercase tracking-wider">Platform Rakit PC Cerdas & Interaktif</span>
+                    <h1 class="text-3xl md:text-5xl font-extrabold leading-tight">Wujudkan PC Idaman dengan Simulasi Presisi Tinggi</h1>
+                    <p class="text-gray-300 text-sm md:text-base leading-relaxed">Cek kompatibilitas soket CPU & Motherboard secara otomatis, hitung estimasi daya watt, dan pilih paket rakitan terbaik sesuai budget Anda.</p>
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <button onclick="switchTab('simulation')" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-6 py-3 rounded-xl shadow-lg transition duration-200 flex items-center space-x-2">
+                            <span>Mulai Simulasi Manual</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                        <button onclick="switchTab('packages')" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold px-6 py-3 rounded-xl transition duration-200">
+                            Lihat Paket Siap Saji
+                        </button>
+                    </div>
+                </div>
+                <div class="mt-8 md:mt-0 z-10 w-full md:w-5/12">
+                    <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=600&q=80" alt="Gaming PC Setup" class="rounded-2xl shadow-2xl border-4 border-slate-700/50 object-cover w-full h-64 md:h-72">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 space-y-3 hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center font-bold text-xl">✓</div>
+                    <h3 class="font-bold text-gray-900 text-lg">Validasi Soket Otomatis</h3>
+                    <p class="text-xs text-gray-600 leading-relaxed">Sistem langsung memeriksa kecocokan antara Processor dan Motherboard untuk mencegah kesalahan pasang hardware.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 space-y-3 hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-green-100 text-green-600 rounded-xl flex items-center justify-center font-bold text-xl">⚡</div>
+                    <h3 class="font-bold text-gray-900 text-lg">Kalkulator Daya Watt</h3>
+                    <p class="text-xs text-gray-600 leading-relaxed">Menghitung total kebutuhan daya listrik komponen secara real-time agar Anda tidak salah memilih kapasitas Power Supply (PSU).</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 space-y-3 hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center font-bold text-xl">📦</div>
+                    <h3 class="font-bold text-gray-900 text-lg">Paket Rakitan Siap Pakai</h3>
+                    <p class="text-xs text-gray-600 leading-relaxed">Tersedia pilihan paket rakitan dari kelas budget hemat, medium mainstream, hingga high-end beast performance.</p>
+                </div>
+            </div>
+
+            <div class="space-y-6 pt-4">
+                <div class="flex justify-between items-end">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-900">Inspirasi & Galeri Hardware</h2>
+                        <p class="text-xs text-gray-500 mt-1">Jelajahi berbagai komponen dan estetika rig PC modern.</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="relative group overflow-hidden rounded-2xl shadow-md h-48">
+                        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=400&q=80" alt="Gaming Rig" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent flex items-end p-4">
+                            <span class="text-white text-xs font-semibold">RGB Gaming Rig</span>
+                        </div>
+                    </div>
+                    <div class="relative group overflow-hidden rounded-2xl shadow-md h-48">
+                        <img src="https://images.unsplash.com/photo-1593640495254-547eb6b8d003?auto=format&fit=crop&w=400&q=80" alt="Graphics Card" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent flex items-end p-4">
+                            <span class="text-white text-xs font-semibold">High-End GPU</span>
+                        </div>
+                    </div>
+                    <div class="relative group overflow-hidden rounded-2xl shadow-md h-48">
+                        <img src="https://images.unsplash.com/photo-1526738549149-8e07eca6c147?auto=format&fit=crop&w=400&q=80" alt="Processor CPU" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent flex items-end p-4">
+                            <span class="text-white text-xs font-semibold">Processor & Motherboard</span>
+                        </div>
+                    </div>
+                    <div class="relative group overflow-hidden rounded-2xl shadow-md h-48">
+                        <img src="https://images.unsplash.com/photo-1616469829941-c7200edec809?auto=format&fit=crop&w=400&q=80" alt="Custom Workspace" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent flex items-end p-4">
+                            <span class="text-white text-xs font-semibold">Clean Workspace</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- TAB SIMULASI -->
+        <section id="simulation" class="tab-content">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+                        <div class="flex justify-between items-center mb-2">
+                            <h2 class="text-lg font-bold text-gray-900">Pilih Komponen Berurutan</h2>
+                            <span id="step-indicator" class="text-xs bg-blue-100 text-blue-700 font-semibold px-2.5 py-1 rounded-full">Langkah 1 dari 7</span>
+                        </div>
+                        <p class="text-xs text-gray-500 mb-4">Silakan pilih komponen secara berurutan mulai dari <strong>Processor (CPU)</strong> di bawah ini.</p>
+                        
+                        <div id="compat-alert" class="hidden mb-4 p-3 rounded-lg text-xs font-medium"></div>
+
+                        <div id="components-container" class="space-y-4"></div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-1">
+                    <div class="bg-white rounded-xl shadow-md p-6 border border-gray-200 sticky top-24 space-y-4">
+                        <h3 class="text-lg font-bold text-gray-900 border-b pb-3">Ringkasan Rakitan</h3>
+                        
+                        <div class="space-y-3 text-sm max-h-60 overflow-y-auto pr-1" id="summary-list">
+                            <p class="text-gray-500 italic">Belum ada komponen yang dipilih.</p>
+                        </div>
+
+                        <div class="bg-gray-50 p-4 rounded-lg border border-gray-200 space-y-2">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-600">Estimasi Daya:</span>
+                                <span id="total-watt" class="font-semibold text-gray-800">0 Watt</span>
+                            </div>
+                            <div class="flex justify-between text-base font-bold text-blue-600 border-t pt-2">
+                               <span>Total Harga:</span>
+                               <span id="total-price">Rp 0</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3 pt-2">
+                            <button onclick="alert('Simulasi rakitan berhasil disimpan/dicetak!')" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 rounded-lg transition shadow-sm">
+                                Simpan / Cetak Rakitan
+                            </button>
+                            <button onclick="resetSimulation()" class="w-full bg-gray-200 hover:bg-gray-300 text-gray-700 font-medium py-2.5 rounded-lg transition">
+                                Reset Pilihan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB PAKET RAKITAN -->
+        <section id="packages" class="tab-content space-y-6">
+            <div class="max-w-4xl mx-auto space-y-6">
+                <div class="text-center space-y-2">
+                    <h2 class="text-2xl font-bold text-gray-900">Pilihan Paket Rakitan PC</h2>
+                    <p class="text-sm text-gray-600">Pilih paket rakitan siap pakai berdasarkan kategori budget Anda. Klik tombol gunakan untuk langsung memasukkannya ke simulator.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white rounded-xl shadow-md border border-gray-200 p-6 flex flex-col justify-between space-y-4">
+                        <div>
+                            <span class="bg-green-100 text-green-700 text-xs font-bold px-2.5 py-1 rounded-full uppercase">Hemat / Budget</span>
+                            <h3 class="text-xl font-bold text-gray-900 mt-3">Paket Office & Gaming Entry</h3>
+                            <p class="text-xs text-gray-500 mt-1">Cocok untuk kebutuhan kerja harian, sekolah, dan game ringan.</p>
+                            
+                            <ul class="mt-4 space-y-2 text-xs text-gray-700 border-t pt-3">
+                                <li><strong>CPU:</strong> Intel Core i3-12100F</li>
+                                <li><strong>Mobo:</strong> H610M LGA 1700</li>
+                                <li><strong>RAM:</strong> 8GB DDR4 3200MHz</li>
+                                <li><strong>Storage:</strong> SSD NVMe 512GB</li>
+                                <li><strong>GPU:</strong> NVIDIA GTX 1650 4GB</li>
+                                <li><strong>PSU:</strong> 500W 80+ Bronze</li>
+                                <li><strong>Casing:</strong> Standard ATX Case</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div class="text-blue-600 font-bold text-base mb-3">Rp 5.750.000</div>
+                            <button onclick="loadPackage('budget')" class="w-full bg-green-600 hover:bg-green-700 text-white font-medium py-2 rounded-lg text-sm transition">Gunakan Paket Ini</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-md border-2 border-blue-500 p-6 flex flex-col justify-between space-y-4 relative">
+                        <div class="absolute -top-3 right-4 bg-blue-600 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Terpopuler</div>
+                        <div>
+                            <span class="bg-blue-100 text-blue-700 text-xs font-bold px-2.5 py-1 rounded-full uppercase">Medium / Mainstream</span>
+                            <h3 class="text-xl font-bold text-gray-900 mt-3">Paket Gaming & Content Creation</h3>
+                            <p class="text-xs text-gray-500 mt-1">Performa seimbang untuk game AAA dan editing video menengah.</p>
+                            
+                            <ul class="mt-4 space-y-2 text-xs text-gray-700 border-t pt-3">
+                                <li><strong>CPU:</strong> Intel Core i5-13400F</li>
+                                <li><strong>Mobo:</strong> B760M LGA 1700</li>
+                                <li><strong>RAM:</strong> 16GB (2x8GB) DDR4</li>
+                                <li><strong>Storage:</strong> SSD NVMe 1TB</li>
+                                <li><strong>GPU:</strong> NVIDIA RTX 3060 12GB</li>
+                                <li><strong>PSU:</strong> 650W 80+ Bronze</li>
+                                <li><strong>Casing:</strong> Gaming RGB Tempered Glass</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div class="text-blue-600 font-bold text-base mb-3">Rp 10.950.000</div>
+                            <button onclick="loadPackage('medium')" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 rounded-lg text-sm transition">Gunakan Paket Ini</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-md border border-gray-200 p-6 flex flex-col justify-between space-y-4">
+                        <div>
+                            <span class="bg-purple-100 text-purple-700 text-xs font-bold px-2.5 py-1 rounded-full uppercase">High-End / Mahal</span>
+                            <h3 class="text-xl font-bold text-gray-900 mt-3">Paket Beast Extreme Gaming</h3>
+                            <p class="text-xs text-gray-500 mt-1">Performa maksimal tanpa kompromi untuk resolusi tinggi & render berat.</p>
+                            
+                            <ul class="mt-4 space-y-2 text-xs text-gray-700 border-t pt-3">
+                                <li><strong>CPU:</strong> AMD Ryzen 7 7700</li>
+                                <li><strong>Mobo:</strong> B650M AM5</li>
+                                <li><strong>RAM:</strong> 16GB (2x8GB) DDR5</li>
+                                <li><strong>Storage:</strong> SSD NVMe 1TB</li>
+                                <li><strong>GPU:</strong> NVIDIA RTX 4060 8GB</li>
+                                <li><strong>PSU:</strong> 650W 80+ Bronze</li>
+                                <li><strong>Casing:</strong> Gaming RGB Tempered Glass</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div class="text-blue-600 font-bold text-base mb-3">Rp 15.650.000</div>
+                            <button onclick="loadPackage('high')" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-medium py-2 rounded-lg text-sm transition">Gunakan Paket Ini</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB PANDUAN -->
+        <section id="guide" class="tab-content space-y-6">
+            <div class="bg-white rounded-xl shadow-sm p-6 md:p-8 border border-gray-200 space-y-4 max-w-4xl mx-auto">
+                <h2 class="text-2xl font-bold text-gray-900">Panduan Merakit PC</h2>
+                <p class="text-sm text-gray-600">Alur perakitan yang disarankan untuk meminimalisir kesalahan teknis:</p>
+                <ol class="list-decimal list-inside space-y-3 text-sm text-gray-700">
+                    <li><strong>Pilih Processor (CPU):</strong> Tentukan basis sistem Anda (Intel atau AMD) sebagai fondasi utama.</li>
+                    <li><strong>Pilih Motherboard:</strong> Pastikan soket motherboard sesuai dengan CPU pilihan Anda secara otomatis.</li>
+                    <li><strong>Pilih RAM & SSD:</strong> Sesuaikan kapasitas memori dan media penyimpanan sesuai kebutuhan performa.</li>
+                    <li><strong>Pilih GPU & PSU:</strong> Pastikan daya power supply mencukupi kebutuhan daya kartu grafis.</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- TAB TENTANG KAMI -->
+        <section id="about" class="tab-content space-y-6">
+            <div class="bg-white rounded-xl shadow-sm p-6 md:p-10 border border-gray-200 max-w-4xl mx-auto space-y-6">
+                <div class="border-b pb-4">
+                    <h2 class="text-2xl font-bold text-gray-900">Tentang pcbuildingsim</h2>
+                    <p class="text-sm text-blue-600 font-medium mt-1">Platform Simulasi Rakit Komputer Terstruktur & Interaktif</p>
+                </div>
+                
+                <div class="space-y-4 text-sm text-gray-700 leading-relaxed">
+                    <p>
+                        <strong>pcbuildingsim</strong> dirancang untuk memberikan pengalaman simulasi rakit PC yang sistematis. Dengan sistem pemilihan berurutan serta pilihan paket siap saji (Murah, Medium, Mahal), kami membantu pengguna merencanakan spesifikasi ideal dengan cepat.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+                        <div class="bg-blue-50 p-4 rounded-xl border border-blue-100">
+                            <h3 class="font-bold text-blue-900 mb-1">Paket Instant</h3>
+                            <p class="text-xs text-blue-700">Pilihan rakitan siap pakai dari kelas budget hingga high-end.</p>
+                        </div>
+                        <div class="bg-blue-50 p-4 rounded-xl border border-blue-100">
+                            <h3 class="font-bold text-blue-900 mb-1">Cek Kompatibilitas</h3>
+                            <p class="text-xs text-blue-700">Validasi langsung kecocokan soket CPU dan Motherboard.</p>
+                        </div>
+                        <div class="bg-blue-50 p-4 rounded-xl border border-blue-100">
+                            <h3 class="font-bold text-blue-900 mb-1">Estimasi Watt</h3>
+                            <p class="text-xs text-blue-700">Menghitung total daya listrik untuk rekomendasi PSU aman.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-gray-400 border-t border-slate-800 py-6 text-center text-sm">
+        &copy; 2026 <strong>pcbuildingsim</strong>. All rights reserved.
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        const partsOrder = ['processor', 'motherboard', 'ram', 'storage', 'gpu', 'psu', 'casing'];
+        
+        const pcParts = {
+            processor: {
+                name: "1. Processor (CPU)",
+                items: [
+                    { id: "p1", name: "Intel Core i3-12100F", socket: "LGA1700", price: 1450000, watt: 58 },
+                    { id: "p2", name: "Intel Core i5-13400F", socket: "LGA1700", price: 3200000, watt: 65 },
+                    { id: "p3", name: "AMD Ryzen 5 5600", socket: "AM4", price: 2100000, watt: 65 },
+                    { id: "p4", name: "AMD Ryzen 7 7700", socket: "AM5", price: 4800000, watt: 65 }
+                ]
+            },
+            motherboard: {
+                name: "2. Motherboard",
+                items: [
+                    { id: "m1", name: "H610M LGA 1700", socket: "LGA1700", price: 1200000, watt: 30 },
+                    { id: "m2", name: "B760M LGA 1700", socket: "LGA1700", price: 2150000, watt: 40 },
+                    { id: "m3", name: "B550M AM4", socket: "AM4", price: 1750000, watt: 35 },
+                    { id: "m4", name: "B650M AM5", socket: "AM5", price: 2800000, watt: 45 }
+                ]
+            },
+            ram: {
+                name: "3. Memory (RAM)",
+                items: [
+                    { id: "r1", name: "8GB DDR4 3200MHz", price: 350000, watt: 5 },
+                    { id: "r2", name: "16GB (2x8GB) DDR4 3200MHz", price: 650000, watt: 10 },
+                    { id: "r3", name: "16GB (2x8GB) DDR5 5600MHz", price: 1100000, watt: 12 }
+                ]
+            },
+            storage: {
+                name: "4. Storage (SSD)",
+                items: [
+                    { id: "s1", name: "SSD NVMe 512GB", price: 550000, watt: 6 },
+                    { id: "s2", name: "SSD NVMe 1TB", price: 950000, watt: 7 }
+                ]
+            },
+            gpu: {
+                name: "5. Graphics Card (GPU)",
+                items: [
+                    { id: "g1", name: "NVIDIA GTX 1650 4GB", price: 2200000, watt: 75 },
+                    { id: "g2", name: "NVIDIA RTX 3060 12GB", price: 4700000, watt: 170 },
+                    { id: "g3", name: "NVIDIA RTX 4060 8GB", price: 5300000, watt: 115 }
+                ]
+            },
+            psu: {
+                name: "6. Power Supply (PSU)",
+                items: [
+                    { id: "u1", name: "PSU 500W 80+ Bronze", price: 600000, watt: 0 },
+                    { id: "u2", name: "PSU 650W 80+ Bronze", price: 850000, watt: 0 }
+                ]
+            },
+            casing: {
+                name: "7. Casing PC",
+                items: [
+                    { id: "c1", name: "Standard ATX Case", price: 450000, watt: 0 },
+                    { id: "c2", name: "Gaming RGB Tempered Glass", price: 750000, watt: 5 }
+                ]
+            }
+        };
+
+        const selectedComponents = {};
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('text-blue-400'));
+            
+            document.getElementById(tabId).classList.add('active');
+            const activeBtn = document.querySelector(`[data-target="${tabId}"]`);
+            if(activeBtn) activeBtn.classList.add('text-blue-400');
+            window.scrollTo(0, 0);
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function loadPackage(type) {
+            resetSimulation();
+            if (type === 'budget') {
+                selectedComponents['processor'] = pcParts.processor.items.find(i => i.id === 'p1');
+                selectedComponents['motherboard'] = pcParts.motherboard.items.find(i => i.id === 'm1');
+                selectedComponents['ram'] = pcParts.ram.items.find(i => i.id === 'r1');
+                selectedComponents['storage'] = pcParts.storage.items.find(i => i.id === 's1');
+                selectedComponents['gpu'] = pcParts.gpu.items.find(i => i.id === 'g1');
+                selectedComponents['psu'] = pcParts.psu.items.find(i => i.id === 'u1');
+                selectedComponents['casing'] = pcParts.casing.items.find(i => i.id === 'c1');
+            } else if (type === 'medium') {
+                selectedComponents['processor'] = pcParts.processor.items.find(i => i.id === 'p2');
+                selectedComponents['motherboard'] = pcParts.motherboard.items.find(i => i.id === 'm2');
+                selectedComponents['ram'] = pcParts.ram.items.find(i => i.id === 'r2');
+                selectedComponents['storage'] = pcParts.storage.items.find(i => i.id === 's2');
+                selectedComponents['gpu'] = pcParts.gpu.items.find(i => i.id === 'g2');
+                selectedComponents['psu'] = pcParts.psu.items.find(i => i.id === 'u2');
+                selectedComponents['casing'] = pcParts.casing.items.find(i => i.id === 'c2');
+            } else if (type === 'high') {
+                selectedComponents['processor'] = pcParts.processor.items.find(i => i.id === 'p4');
+                selectedComponents['motherboard'] = pcParts.motherboard.items.find(i => i.id === 'm4');
+                selectedComponents['ram'] = pcParts.ram.items.find(i => i.id === 'r3');
+                selectedComponents['storage'] = pcParts.storage.items.find(i => i.id === 's2');
+                selectedComponents['gpu'] = pcParts.gpu.items.find(i => i.id === 'g3');
+                selectedComponents['psu'] = pcParts.psu.items.find(i => i.id === 'u2');
+                selectedComponents['casing'] = pcParts.casing.items.find(i => i.id === 'c2');
+            }
+
+            initBuilder();
+            for (const [key, comp] of Object.entries(selectedComponents)) {
+                const sel = document.getElementById(`select-${key}`);
+                if (sel) sel.value = comp.id;
+            }
+            checkCompatibility();
+            renderSummary();
+            switchTab('simulation');
+            alert('Paket rakitan berhasil dimuat ke simulator!');
+        }
+
+        function initBuilder() {
+            const container = document.getElementById('components-container');
+            container.innerHTML = '';
+
+            partsOrder.forEach((key, index) => {
+                const category = pcParts[key];
+                let optionsHTML = `<option value="">-- Pilih ${category.name} --</option>`;
+
+                let itemsList = category.items;
+                if (key === 'motherboard' && selectedComponents['processor']) {
+                    const cpuSocket = selectedComponents['processor'].socket;
+                    itemsList = category.items.filter(item => item.socket === cpuSocket);
+                }
+
+                itemsList.forEach(item => {
+                    optionsHTML += `<option value="${item.id}">${item.name} - Rp ${item.price.toLocaleString('id-ID')}</option>`;
+                });
+
+                let isEnabled = true;
+                if (index > 0) {
+                    const prevKey = partsOrder[index - 1];
+                    if (!selectedComponents[prevKey]) {
+                        isEnabled = false;
+                    }
+                }
+
+                const html = `
+                    <div id="box-${key}" class="p-4 rounded-lg border transition ${isEnabled ? 'bg-gray-50 border-gray-200' : 'bg-gray-200 border-gray-300 opacity-60'}">
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">${category.name} ${!isEnabled ? '<span class="text-xs text-red-500 font-normal">(Pilih komponen sebelumnya terlebih dahulu)</span>' : ''}</label>
+                        <select id="select-${key}" ${!isEnabled ? 'disabled' : ''} onchange="updateSelection('${key}', this.value)" class="w-full bg-white border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100 disabled:text-gray-400">
+                            ${optionsHTML}
+                        </select>
+                    </div>
+                `;
+                container.innerHTML += html;
+            });
+
+            updateStepIndicator();
+        }
+
+        function updateStepIndicator() {
+            const indicator = document.getElementById('step-indicator');
+            let currentStep = 1;
+            for (let i = 0; i < partsOrder.length; i++) {
+                if (selectedComponents[partsOrder[i]]) {
+                    currentStep = i + 2;
+                } else {
+                    break;
+                }
+            }
+            if (currentStep > 7) currentStep = 7;
+            indicator.innerText = `Langkah ${currentStep} dari 7`;
+        }
+
+        function updateSelection(categoryKey, itemId) {
+            const currentIndex = partsOrder.indexOf(categoryKey);
+
+            for (let i = currentIndex; i < partsOrder.length; i++) {
+                delete selectedComponents[partsOrder[i]];
+            }
+
+            if (itemId) {
+                const item = pcParts[categoryKey].items.find(i => i.id === itemId);
+                selectedComponents[categoryKey] = item;
+            }
+
+            checkCompatibility();
+            initBuilder();
+            
+            for (const [key, comp] of Object.entries(selectedComponents)) {
+                const sel = document.getElementById(`select-${key}`);
+                if (sel) sel.value = comp.id;
+            }
+
+            renderSummary();
+        }
+
+        function checkCompatibility() {
+            const alertBox = document.getElementById('compat-alert');
+            const cpu = selectedComponents['processor'];
+            const mobo = selectedComponents['motherboard'];
+
+            if (!cpu || !mobo) {
+                alertBox.classList.add('hidden');
+                return;
+            }
+
+            alertBox.classList.remove('hidden');
+            if (cpu.socket === mobo.socket) {
+                alertBox.className = "mb-4 p-3 rounded-lg text-xs font-medium bg-green-50 text-green-700 border border-green-200";
+                alertBox.innerHTML = `<strong>Kompatibel:</strong> Soket Processor (${cpu.socket}) cocok dengan Motherboard.`;
+            } else {
+                alertBox.className = "mb-4 p-3 rounded-lg text-xs font-medium bg-red-50 text-red-700 border border-red-200";
+                alertBox.innerHTML = `<strong>Peringatan:</strong> Soket tidak cocok!`;
+            }
+        }
+
+        function renderSummary() {
+            const summaryList = document.getElementById('summary-list');
+            const totalPriceEl = document.getElementById('total-price');
+            const totalWattEl = document.getElementById('total-watt');
+
+            let totalPrice = 0;
+            let totalWatt = 0;
+            let summaryHTML = '';
+
+            const keys = Object.keys(selectedComponents);
+            if (keys.length === 0) {
+                summaryList.innerHTML = `<p class="text-gray-500 italic">Belum ada komponen yang dipilih.</p>`;
+                totalPriceEl.innerText = 'Rp 0';
+                totalWattEl.innerText = '0 Watt';
+                return;
+            }
+
+            for (const [key, item] of Object.entries(selectedComponents)) {
+                totalPrice += item.price;
+                totalWatt += item.watt;
+                summaryHTML += `
+                    <div class="flex justify-between items-center border-b pb-2">
+                        <div>
+                            <span class="block text-[10px] font-semibold text-blue-600 uppercase">${pcParts[key].name}</span>
+                            <span class="text-gray-800 font-medium text-xs">${item.name}</span>
+                        </div>
+                        <span class="text-gray-600 font-semibold text-xs">Rp ${item.price.toLocaleString('id-ID')}</span>
+                    </div>
+                `;
+            }
+
+            summaryList.innerHTML = summaryHTML;
+            totalPriceEl.innerText = `Rp ${totalPrice.toLocaleString('id-ID')}`;
+            totalWattEl.innerText = `${totalWatt} Watt`;
+        }
+
+        function resetSimulation() {
+            for (const key in selectedComponents) {
+                delete selectedComponents[key];
+            }
+            document.getElementById('compat-alert').classList.add('hidden');
+            initBuilder();
+            renderSummary();
+        }
+
+        window.onload = initBuilder;
+    </script>
+</body>
+</html>
